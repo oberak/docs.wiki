@@ -6,8 +6,9 @@
 * File encoding: UTF-8
 * Special characters
   - 공백 문자(Whitespace characters)
-    + 
-
+    + 공백 문자는 `Space character(ASCII 0x20)`만 사용한다
+    + 들여쓰기를 위해 `Tab character`를 사용하지 않는다.
+  - 
 
 
 

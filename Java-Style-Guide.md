@@ -1,53 +1,83 @@
 ## 1. 소스 파일 기본 사항
-* File name
-  - 소스파일이름은 최상위 클래스 명을 사용한다. 확장자는 .java
-  - Pascal Case(각 단어의 첫문자는 모두 대문자, e.g. HelloWorld)를 사용한다.
-  - e.g. HelloWorld.java
-* File encoding: UTF-8
-* Special characters
-  - 공백 문자(Whitespace characters)
-    + 공백 문자는 `Space character(ASCII 0x20)`만 사용한다.
-    + 들여쓰기를 위해 `Tab`을 사용하지 않는다.
-  - 특수문자는 백슬래시(\\)를 사용한다.
-    + e.g. \b, \t, \n, \f, \r, \", \' and \\
-    + 8진수 표기(e.g. \012)나 유니코드 표기(e.g. \u000a)는 사용은 피한다.
-    + 실제 유니코드가 필요한 경우, 주석 설명을 추가한다.
+
+### 1.1. File name
+* 소스파일이름은 최상위 클래스 명을 사용한다. 확장자는 .java
+* Pascal Case(각 단어의 첫문자는 모두 대문자)를 사용한다.
+  - `e.g.` HelloWorld.java
+
+### 1.2. File encoding
+* UTF-8 사용
+
+### 1.3. Special characters
+* 공백 문자(Whitespace characters)
+  - 공백 문자는 `Space character(ASCII 0x20)`만 사용한다.
+  - 들여쓰기를 위해 `Tab`을 사용하지 않는다.
+* 특수문자는 백슬래시(\\)를 사용한다.
+  - `e.g.` \b, \t, \n, \f, \r, \\", \\' and \\\\
+  - 8진수 표기(e.g. \012)나 유니코드 표기(e.g. \u000a)는 피한다.
+* Non-ASCII characters
+  - 나머지 비 ASCII 문자의 경우 실제 유니 코드 문자 (예 : ∞) 또는 동등한 유니 코드(e.g. \u221e)가 사용된다.
+  - 실제 유니코드가 필요한 경우, 주석 설명을 추가한다.
 
 | Examples | Discussion |
 | :- | :- |
 |``` String unitAbbrev = "μs"; ```| `Best`, 주석이 없어도 깔끔하다.|
 |``` String unitAbbrev = "\u03bcs"; // "μs" ```| `Allowed`, 그러나 이렇게 할 이유가 없다.|
 |``` String unitAbbrev = "\u03bcs"; // Greek letter mu, "s" ```| `Allowed`, 그러나 어색하고 실수하기 쉽다.|
-|``` String unitAbbrev = "\u03bcs"; ```| `Poor`: 이해할 수가 없다.|
+|``` String unitAbbrev = "\u03bcs"; ```| `Poor`, 이해할 수가 없다.|
 |``` return '\ufeff' + content; // byte order mark ```| `Good`, 출력할 수 없는 특수문자(e.g. STX: "\u0002")는 유니코드를 사용하되 주석을 추가한다.|
 
 ## 2. 소스 파일 구조
-소스 파일은 아래의 순서로 구성한다.
-1. 라이센스 또는 저작권 정보가 있을 경우 표시
-2. Package 문
-3. Import 문
-4. 하나의 최상위 클래스
 
-> HelloWorld.java
+#### 소스 파일은 아래의 순서로 구성한다.
+* 라이센스 또는 저작권 정보가 있을 경우 표시
+* Package 문
+* Import 문
+* 하나의 최상위 클래스
+
+### 2.1. License or copyright information
+라이센스 또는 저작권 정보가 있을 경우 가장 상단에 표시한다.
+
+### 2.2. Package statement
+한 줄(`줄 바꿈` 불가)로 써야 한다. 열 길이 제한(한 줄에 80 또는 100문자)을 적용하지 않는다.
+
+### 2.3. Import statements
+* 와일드카드(*) import는 사용하지 않는다. 
+  - _[설명] Compile시 속도가 느려지고, 이름이 동일한 다수의 클래스 존재 시, 의도하지 않은 Class 충돌이 발생할 수 있다._
+* 한 줄(`줄 바꿈` 불가)로 써야 한다. 열 길이 제한(한 줄에 80 또는 100문자)을 적용하지 않는다.
+* Import 순서
+  - Import 순서는 다음과 같다.
+    + 모든 static imports 하나의 block
+    + 모든 non-static imports 하나의 block
+  - block 사이에는 빈 줄을 추가한다.
+  - 동일한 block내에서는 ASCII 순서로 정렬한다.
+
+### 2.4 Class declaration
+* 정확히 하나의 최상위 클래스만 선언한다.
+* 클래스 맴버의 순서에 정해진 답은 없다. 다만 이들의 순서는 논리적이어야 한다. 가령, 새로운 매소드를 추가했다고 해서 클래스의 가장 마지막에 구현되는 것은 논리적이지 않다.
+* Method Overloads는 분리하지 마라.
+  - 동일한 이름을 가진 Method(constructors, overloaded methods)는 분리하지 말고 한 곳에 모아둬야 한다.
+
+> Example: `HelloWorld.java`
 ```java 
 /*
-* Copyright (c) 2020, 라이센스, 저작권
+* License or copyright information
 */
 package com.example.hello; // Package statement
 
-import com.example.Util; // Import statements
+import static java.lang.Math.PI; // Static import block
+import static java.lang.System.out;
 
-public class HelloWorld { // 최상위 클래스(파일명과 동일)
+import com.example.Comm; // Non-static import block
+import com.example.Util;
+
+public class HelloWorld { // one top-level class(same as source file name)
+
 }
 ```
 
-* Package statement: 아무리 길어도 한 줄(`줄 바꿈` 미 허용)로 써야 한다. 열 길이 제한(한 줄에 80 또는 100문자)을 적용하지 않는다.
 
-Package 문의 경우 아무리 길어도 한 문장으로 써야 한다.
 
-import 문에는 *을 쓰지 않는다. Package 문과 동일하게 한 문장에 작성한다.
-
-import 문은 그룹핑을 해서 순서에 맞춰 작성한다. 다른 그룹간에는 공백라인을 한 줄 추가한다.(예제 참조) 그룹 이름 및 순서는 다음과 같다. (static import → google 내부 package → google 외부 package → java → javax)
 
 한 java 파일에는 하나의 class 만 존재해야 한다. (nested 클래스가 아니다)
 

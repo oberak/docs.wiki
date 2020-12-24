@@ -1,6 +1,7 @@
 
 ## Table of Contents
 1. [소스 파일 기본 사항](#1-소스-파일-기본-사항)
+  1.1. [File name](#1-1-File-name)
 
 ## 1. 소스 파일 기본 사항
 
@@ -9,8 +10,8 @@
 * Pascal Case(각 단어의 첫문자는 모두 대문자)를 사용한다.
   - `e.g.` HelloWorld.java
 
-### 1.2. File encoding
-* UTF-8 사용
+### 1.2. File encoding: UTF-8
+파일 인코딩은 UTF-8을 사용한다.
 
 ### 1.3. Special characters
 * 공백 문자(Whitespace characters)

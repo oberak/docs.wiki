@@ -110,12 +110,13 @@ return new MyClass() { // 여는 중괄호 전에는 줄 바꿈이 없다.
   @Override public void method() { // 여는 중괄호 뒤에는 줄을 바꾼다.
     if (condition()) {
       try {
-        something(); // 닫는 중괄호 전에는 줄을 바꾼다.
-      } catch (ProblemException e) {
+        something(); 
+      } catch (ProblemException e) { // 닫는 중괄호 전에는 줄을 바꾼다.
         recover();
-      }
-    } // 줄에 닫는 중괄호만 있는 경우는 제어문, 메소드, 생성자, 클래스가 종료될 때이다.
+      } // 줄에 닫는 중괄호만 있는 경우는 제어문, 메소드, 생성자, 클래스가 종료될 때이다.
+    } 
   }
+
   void doNothing() {} // 중괄호 사이에 아무 문자가 없으면 즉시 닫을 수 있다.
 };
 ```

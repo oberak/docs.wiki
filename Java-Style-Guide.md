@@ -1,6 +1,6 @@
 
 ## Table of Contents
-1. [소스 파일 기본 사항](https://github.com/oberak/docs/wiki/Java-Style-Guide#1-%EC%86%8C%EC%8A%A4-%ED%8C%8C%EC%9D%BC-%EA%B8%B0%EB%B3%B8-%EC%82%AC%ED%95%AD)
+1. [소스 파일 기본 사항](#1-%EC%86%8C%EC%8A%A4-%ED%8C%8C%EC%9D%BC-%EA%B8%B0%EB%B3%B8-%EC%82%AC%ED%95%AD)
 
 ## 1. 소스 파일 기본 사항
 

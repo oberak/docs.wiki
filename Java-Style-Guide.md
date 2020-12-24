@@ -1,3 +1,7 @@
+
+## Table of Contents
+1. [소스 파일 기본 사항](https://github.com/oberak/docs/wiki/Java-Style-Guide/_edit#1-%EC%86%8C%EC%8A%A4-%ED%8C%8C%EC%9D%BC-%EA%B8%B0%EB%B3%B8-%EC%82%AC%ED%95%AD)
+
 ## 1. 소스 파일 기본 사항
 
 ### 1.1. File name
@@ -72,21 +76,16 @@ import com.example.Comm; // Non-static import block
 import com.example.Util;
 
 public class HelloWorld { // one top-level class(same as source file name)
+  String message;
 
+  public HelloWorld(){ // constructor
+  }
+
+  public HelloWorld(String message){ // constructor overloading
+    this.message = message;
+  }
 }
 ```
 
-
-
-
-한 java 파일에는 하나의 class 만 존재해야 한다. (nested 클래스가 아니다)
-
-클래스 멤버의 순서는 절대적인 것이 없다. 다만 이들의 순서가 논리적이여야 한다. 가령 새로운 메소드가 추가되었다고 해서 클래스의 가장 마지막에 구현되는 것은 논리적이지 않다.
-
-멤버 순서에 대해서 하나의 제약 사항이 있는데 동일한 메소드명 (생성자들, 오버라이딩된 메소드들) 은 한 곳에 모아두어야 한다는 것.
-
-
-
-출처: https://kkangeva.tistory.com/39 [kkangeva의 IT]
 ## References
 - [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)

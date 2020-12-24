@@ -1,5 +1,6 @@
+주로 [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)를 참고했고, 개인 의견(_`[주]`_)을 추가하였다.
 
-## Table of Contents
+## 0. Table of Contents
 1. [소스 파일 기본 사항](#1-소스-파일-기본-사항)
 2. [소스 파일 구조](#2-소스-파일-구조)
 3. [Formatting](#3-Formatting)
@@ -51,7 +52,7 @@
 
 ### 2.3. Import statements
 * 와일드카드(*) import는 사용하지 않는다. 
-  - _`(주)` Compile시 속도가 느려지고, 이름이 동일한 다수의 클래스 존재 시, 의도하지 않은 Class 충돌이 발생할 수 있다._
+  - _`[주]` Compile시 속도가 느려지고, 이름이 동일한 다수의 클래스 존재 시, 의도하지 않은 Class 충돌이 발생할 수 있다._
 * 한 줄(`줄 바꿈` 불가)로 써야 한다. 열 길이 제한(한 줄에 80 또는 100문자)을 적용하지 않는다.
 * Import 순서 및 공백
   - Import 순서는 다음과 같다.
@@ -95,14 +96,27 @@ public class HelloWorld { // one top-level class(same as source file name)
 
 ### 3.1. 중괄호(Braces)
 * 본문이 비어 있거나, 단 한 줄인 경우에도 `if`, `else`, `for`, `do`, `while`과 함께 중괄호를 사용한다.
-* K&R style을 따른다
+  + _`[주]` 생략해도 실행은 되나, 가독성이 떨어지고, 추후 수정 시 오류가 발생할 소지가 있다._
+
+> Examples:
+```java
+return () -> {
+  while (condition()) { // Good
+    method();
+  }
+  if(condition())
+    run();
+    call(); // Bad!! [주] 의도치 않은 결과가 발생할 수 있다.
+};
+```
+
+* Non-empty block은 K&R style을 따른다
   - 여는 중괄호 전에는 줄 바꿈이 없다.
   - 여는 중괄호 뒤에는 줄을 바꾼다.
   - 닫는 중괄호 전에는 줄을 바꾼다.
   - 줄에 닫는 중괄호만 있는 경우는 메소드, 생성자, 클래스가 종료될 때이다. 
     + 예를 들어, 닫는 중괄호 뒤에 else 또는 쉼표가 오면 줄 바꿈이 없습니다.
     + Enum classes의 경우 몇 가지 예외가 있다.
-    + 중괄호 사이에 아무 문자가 없으면 즉시 닫을 수 있다. ({})
 
 > Examples:
 ```java
@@ -116,10 +130,29 @@ return new MyClass() { // 여는 중괄호 전에는 줄 바꿈이 없다.
       } // 줄에 닫는 중괄호만 있는 경우는 제어문, 메소드, 생성자, 클래스가 종료될 때이다.
     } 
   }
-
-  void doNothing() {} // 중괄호 사이에 아무 문자가 없으면 즉시 닫을 수 있다.
 };
 ```
+
+* Empty block: 선택 사항
+  - 빈 block인 경우 K&R Style을 따르거나, 즉시 닫을 수 있다.
+  - 다만, 다중 block 문장의 경우는 빈 block을 허용하지 않는다.
+
+```java
+  void doNothing() {} // This is acceptable. [주] 더 간결해 보인다.
+
+  void doNothingElse() { // This is equally acceptable
+  }
+  
+  try { 
+    doSomething();
+  } catch (Exception e) {} // This is not acceptable. [주] 오류가 나면 찾을 길이 없다.
+  
+  if(condition()){
+    doSomthing();
+  } else {} // This is not acceptable. [주] 불필요한 코드
+```
+
+### 3.2 들여쓰기: +2 spaces
 
 ## References
 - [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)

@@ -1,7 +1,8 @@
 
 ## Table of Contents
 1. [소스 파일 기본 사항](#1-소스-파일-기본-사항)
-  1.1. [File name](#1-1-File-name)
+2. [소스 파일 구조](#2-소스-파일-구조)
+3. [Formatting](#3-Formatting)
 
 ## 1. 소스 파일 기본 사항
 
@@ -19,10 +20,12 @@
   - 들여쓰기를 위해 `Tab`을 사용하지 않는다.
 * 특수문자는 백슬래시(\\)를 사용한다.
   - `e.g.` \b, \t, \n, \f, \r, \\", \\' and \\\\
-  - 8진수 표기(e.g. \012)나 유니코드 표기(e.g. \u000a)는 피한다.
+  - 8진수 표기(`e.g.` \012)나 유니코드 표기(`e.g.` \u000a)는 피한다.
 * Non-ASCII characters
-  - 나머지 비 ASCII 문자의 경우 실제 유니 코드 문자 (예 : ∞) 또는 동등한 유니 코드(e.g. \u221e)가 사용된다.
+  - 나머지 비 ASCII 문자의 경우 실제 유니 코드 문자 (`e.g.` : ∞) 또는 동등한 유니 코드(`e.g.` \u221e)가 사용된다.
   - 실제 유니코드가 필요한 경우, 주석 설명을 추가한다.
+
+> Examples:
 
 | Examples | Discussion |
 | :- | :- |
@@ -48,9 +51,9 @@
 
 ### 2.3. Import statements
 * 와일드카드(*) import는 사용하지 않는다. 
-  - _[설명] Compile시 속도가 느려지고, 이름이 동일한 다수의 클래스 존재 시, 의도하지 않은 Class 충돌이 발생할 수 있다._
+  - _`(주)` Compile시 속도가 느려지고, 이름이 동일한 다수의 클래스 존재 시, 의도하지 않은 Class 충돌이 발생할 수 있다._
 * 한 줄(`줄 바꿈` 불가)로 써야 한다. 열 길이 제한(한 줄에 80 또는 100문자)을 적용하지 않는다.
-* Import 순서
+* Import 순서 및 공백
   - Import 순서는 다음과 같다.
     + 모든 static imports 하나의 block
     + 모든 non-static imports 하나의 block
@@ -63,7 +66,7 @@
 * Method Overloads는 분리하지 마라.
   - 동일한 이름을 가진 Method(constructors, overloaded methods)는 분리하지 말고 한 곳에 모아둬야 한다.
 
-> Example: `HelloWorld.java`
+> Examples: `HelloWorld.java`
 ```java 
 /*
 * License or copyright information
@@ -86,6 +89,35 @@ public class HelloWorld { // one top-level class(same as source file name)
     this.message = message;
   }
 }
+```
+
+## 3. Formatting
+
+### 3.1. 중괄호(Braces)
+* 본문이 비어 있거나, 단 한 줄인 경우에도 `if`, `else`, `for`, `do`, `while`과 함께 중괄호를 사용한다.
+* K&R style을 따른다
+  - 여는 중괄호 전에는 줄 바꿈이 없다.
+  - 여는 중괄호 뒤에는 줄을 바꾼다.
+  - 닫는 중괄호 전에는 줄을 바꾼다.
+  - 줄에 닫는 중괄호만 있는 경우는 메소드, 생성자, 클래스가 종료될 때이다. 
+    + 예를 들어, 닫는 중괄호 뒤에 else 또는 쉼표가 오면 줄 바꿈이 없습니다.
+    + Enum classes의 경우 몇 가지 예외가 있다.
+    + 중괄호 사이에 아무 문자가 없으면 즉시 닫을 수 있다. ({})
+
+> Examples:
+```java
+return new MyClass() { // 여는 중괄호 전에는 줄 바꿈이 없다.
+  @Override public void method() { // 여는 중괄호 뒤에는 줄을 바꾼다.
+    if (condition()) {
+      try {
+        something(); // 닫는 중괄호 전에는 줄을 바꾼다.
+      } catch (ProblemException e) {
+        recover();
+      }
+    } // 줄에 닫는 중괄호만 있는 경우는 제어문, 메소드, 생성자, 클래스가 종료될 때이다.
+  }
+  void doNothing() {} // 중괄호 사이에 아무 문자가 없으면 즉시 닫을 수 있다.
+};
 ```
 
 ## References

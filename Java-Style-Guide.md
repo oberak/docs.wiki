@@ -165,7 +165,7 @@ Java code의 열 제한은 100 문자이다. "문자"란 유니코드를 의미�
 
 > Exceptions:
   * 열 제한을 따를 수없는 경우(`e.g.` Javadoc의 긴 URL 또는 긴 JSNI 메소드 참조)
-  * package 및 import문 (Section [3.2 Package statements](3-2-package-statements), [3.3 Class declaration](3-3-class-declaration) 참조)
+  * package 및 import문 (Section [3.2 Package statements](#3-2-package-statements), [3.3 Import statements](#3-3-import-statements) 참조)
   * Shell에 복사 및 붙여넣기 되는 주석의 명령 줄
 
 ## References

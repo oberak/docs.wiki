@@ -1,4 +1,4 @@
-주로 [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)를 참고했고, 개인 의견(📌)을 추가하였다.
+[Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)를 번역했고, 개인 의견(📌)과 기타 사항을 추가하였다.
 
 ## 0. Table of Contents
 1. [소스 파일 기본 사항](#1-소스-파일-기본-사항)
@@ -158,14 +158,14 @@ return new MyClass() { // 여는 중괄호 전에는 줄 바꿈이 없다.
 
 ### 3.2. 들여쓰기: +2 spaces
 새로운 Block(또는 유사한 구조)가 시작될 때 마다 들여쓰기 2칸을 합니다. Block이 끝나면 이전 들여쓰기 수준으로 돌아갑니다. 전체 코드와 주석에 모두 적용한다.
->📌 들여쓰기를 +2로할지 +4로 할지는 의견이 분분하다. 넓은 화면을 사용한다면 +4로 하는게 가독성이 좋아 보인다.
+> 📌 들여쓰기를 +2로할지 +4로 할지는 의견이 분분하다. 넓은 화면을 사용한다면 +4로 하는게 가독성이 좋아 보인다.
 
 ### 3.3. 한 줄에 하나의 구문
 각 구문에는 줄바꿈이 있다.
 
 ### 3.4. 열 제한: 100
 Java code의 열 제한은 100 문자이다. "문자"란 유니코드를 의미한다. 아래 언급된 제외하고는 이 제한을 초과하는 경우 Line-wrapping(Section [3.5 Line-wrapping](#35-line-wrapping) 참조)을 해야 한다.
-> 각 유니 코드는 표시 너비가 더 크거나 작아도 하나의 문자로 계산된다. 예를 들어, fullwidth characters(한글, 한자 등)를 사용 하는 경우, 이 규칙보다 먼저 줄을 나누도록(line-wrapping)할 수 있다.
+> 💡 Tip: 각 유니 코드는 표시 너비가 더 크거나 작아도 하나의 문자로 계산된다. 예를 들어, fullwidth characters(한글, 한자 등)를 사용 하는 경우, 이 규칙보다 먼저 줄을 나누도록(line-wrapping)할 수 있다.
 
 #### Exceptions:
   * 열 제한을 따를 수 없는 경우(`e.g.` Javadoc의 긴 URL 또는 긴 JSNI 메소드 참조)
@@ -181,7 +181,7 @@ Java code의 열 제한은 100 문자이다. "문자"란 유니코드를 의미�
 
 > 📝 Note: Line-wrapping의 일반적인 이유는 열 제한을 초과하지 않도록하는 것이나, 열 제한에 맞는 코드도 작성자의 재량에 따라 줄을 나눌 수도 있다.
 
-> 💡 Tip : 메서드 또는 지역 변수를 추출(Refactoring)하면 Line-wrapping 없이 문제를 해결할 수도 있다.
+> 💡 Tip: 메서드 또는 지역 변수를 추출(Refactoring)하면 Line-wrapping 없이 문제를 해결할 수도 있다.
 
 
 

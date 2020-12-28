@@ -39,7 +39,7 @@
 ## 2. 소스 파일 구조
 
 #### 소스 파일은 아래의 순서로 구성한다.
-* 라이센스 또는 저작권 정보가 있을 경우 표시
+* 라이센스 또는 저작권 정보(있을 경우)
 * Package 문
 * Import 문
 * 하나의 최상위 클래스
@@ -152,7 +152,21 @@ return new MyClass() { // 여는 중괄호 전에는 줄 바꿈이 없다.
   } else {} // This is not acceptable. [주] 불필요한 코드
 ```
 
-### 3.2 들여쓰기: +2 spaces
+### 3.2. 들여쓰기: +2 spaces
+새로운 Block(또는 유사한 구조)가 시작될 때 마다 들여쓰기 2칸을 합니다. Block이 끝나면 이전 들여쓰기 수준으로 돌아갑니다. 전체 코드와 주석에 모두 적용한다.
+* _`[주]` 들여쓰기를 +2로할지 +4로 할지는 의견이 분분하다. 넓은 화면을 사용한다면 +4로 하는게 가독성이 좋아 보인다._
+
+### 3.3. 한 줄에 하나의 구문
+각 구문에는 줄바꿈이 있다.
+
+### 3.4. 열 제한: 100
+Java code의 열 제한은 100 문자이다. "문자"란 유니코드를 의미한다. 아래 언급된 제외하고는 이 제한을 초과하는 경우 줄바꿈(Section[3.5 줄바꿈](#3-5-줄바꿈) 참조)을 해야 한다.
+> 각 유니 코드는 표시 너비가 더 크거나 작아도 하나의 문자로 계산된다. 예를 들어, fullwidth characters(한글, 한자 등)를 사용 하는 경우, 이 규칙보다 먼저 줄을 줄 바꿈하도록 선택할 수 있다.
+
+> Exceptions:
+  * 열 제한을 따를 수없는 경우(`e.g.` Javadoc의 긴 URL 또는 긴 JSNI 메소드 참조)
+  * package 및 import문 (Section [3.2 Package statements](3-2-package-statements), [3.3 Class declaration](3-3-class-declaration) 참조)
+  * Shell에 복사 및 붙여넣기 되는 주석의 명령 줄
 
 ## References
 - [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)

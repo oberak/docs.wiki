@@ -1,4 +1,4 @@
-주로 [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)를 참고했고, 개인 의견(_`[주]`_)을 추가하였다.
+주로 [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)를 참고했고, 개인 의견(📌)을 추가하였다.
 
 ## 0. Table of Contents
 1. [소스 파일 기본 사항](#1-소스-파일-기본-사항)
@@ -52,7 +52,8 @@
 
 ### 2.3. Import statements
 * 와일드카드(*) import는 사용하지 않는다. 
-  - _`[주]` Compile시 속도가 느려지고, 이름이 동일한 다수의 클래스 존재 시, 의도하지 않은 Class 충돌이 발생할 수 있다._
+  > 📌 Compile시 속도가 느려지고, 이름이 동일한 다수의 클래스 존재 시, 의도하지 않은 Class 충돌이 발생할 수 있다. Eclipse 자동 import를 사용하면서 이런 코드를 볼일이 없다.
+
 * 한 줄(`줄 바꿈` 불가)로 써야 한다. 열 길이 제한(한 줄에 100문자)을 적용하지 않는다.
 * Import 순서 및 공백
   - Import 순서는 다음과 같다.
@@ -96,7 +97,7 @@ public class HelloWorld { // one top-level class(same as source file name)
 
 ### 3.1. 중괄호(Braces)
 * 본문이 비어 있거나, 단 한 줄인 경우에도 `if`, `else`, `for`, `do`, `while`과 함께 중괄호를 사용한다.
-  + _`[주]` 생략해도 실행은 되나, 가독성이 떨어지고, 추후 수정 시 오류가 발생할 소지가 있다._
+  > 📌 생략해도 실행은 되나, 가독성이 떨어지고, 추후 수정 시 오류가 발생할 소지가 있다.
 
 > Examples:
 ```java
@@ -106,7 +107,7 @@ return () -> {
   }
   if(condition())
     run();
-    call(); // Bad!! [주] 의도치 않은 결과가 발생할 수 있다.
+    call(); // Bad!! 📌 의도치 않은 결과가 발생할 수 있다.
 };
 ```
 
@@ -138,37 +139,48 @@ return new MyClass() { // 여는 중괄호 전에는 줄 바꿈이 없다.
   - 다만, 다중 block 문장의 경우는 빈 block을 허용하지 않는다.
 
 ```java
-  void doNothing() {} // This is acceptable. [주] 더 간결해 보인다.
+  void doNothing() {} // This is acceptable. 📌 더 간결해 보인다.
 
   void doNothingElse() { // This is equally acceptable
   }
   
   try { 
     doSomething();
-  } catch (Exception e) {} // This is not acceptable. [주] 오류가 나면 찾을 길이 없다.
+  } catch (Exception e) {} // This is not acceptable. 📌 오류가 나면 찾을 길이 없다.
   
   if(condition()){
     doSomthing();
-  } else {} // This is not acceptable. [주] 불필요한 코드
+  } else {} // This is not acceptable. 📌 불필요한 코드
 ```
 
 ### 3.2. 들여쓰기: +2 spaces
 새로운 Block(또는 유사한 구조)가 시작될 때 마다 들여쓰기 2칸을 합니다. Block이 끝나면 이전 들여쓰기 수준으로 돌아갑니다. 전체 코드와 주석에 모두 적용한다.
-* _`[주]` 들여쓰기를 +2로할지 +4로 할지는 의견이 분분하다. 넓은 화면을 사용한다면 +4로 하는게 가독성이 좋아 보인다._
+>📌 들여쓰기를 +2로할지 +4로 할지는 의견이 분분하다. 넓은 화면을 사용한다면 +4로 하는게 가독성이 좋아 보인다.
 
 ### 3.3. 한 줄에 하나의 구문
 각 구문에는 줄바꿈이 있다.
 
 ### 3.4. 열 제한: 100
-Java code의 열 제한은 100 문자이다. "문자"란 유니코드를 의미한다. 아래 언급된 제외하고는 이 제한을 초과하는 경우 줄바꿈(Section[3.5 줄바꿈](#35-줄바꿈) 참조)을 해야 한다.
+Java code의 열 제한은 100 문자이다. "문자"란 유니코드를 의미한다. 아래 언급된 제외하고는 이 제한을 초과하는 경우 Line-wrapping(Section [3.5 Line-wrapping](#35-line-wrapping) 참조)을 해야 한다.
 > 각 유니 코드는 표시 너비가 더 크거나 작아도 하나의 문자로 계산된다. 예를 들어, fullwidth characters(한글, 한자 등)를 사용 하는 경우, 이 규칙보다 먼저 줄을 줄 바꿈하도록 선택할 수 있다.
 
-> Exceptions:
-  * 열 제한을 따를 수없는 경우(`e.g.` Javadoc의 긴 URL 또는 긴 JSNI 메소드 참조)
-  * package 및 import문 (Section [2.2 Package statements](#22-package-statement), [2.3 Import statements](#23-import-statements) 참조)
+#### Exceptions:
+  * 열 제한을 따를 수 없는 경우(`e.g.` Javadoc의 긴 URL 또는 긴 JSNI 메소드 참조)
+  * package 및 import 문 (Section [2.2 Package statements](#22-package-statement), [2.3 Import statements](#23-import-statements) 참조)
   * Shell에 복사 및 붙여넣기 되는 주석의 명령 줄
 
-### 3.5. 줄바꿈
+### 3.5. Line-wrapping
+> 🚩 Line-wrapping: 문법적으로 한 줄로 써야 하는 코드를 여러 줄로 나누어 표기하는 것을 Line-wrapping이라고 한다
+
+> 📌 줄바꿈(Line-braking)과는 다른 의미로 쓰인다. 줄바꿈은 문법적으로 다른 줄이고, Line-wrapping은 문법적으로 한 줄이나 가독성을 위해 여러줄로 나눈 것을 말한다.
+
+> 📝 Note: Line-wrapping의 일반적인 이유는 열 제한을 초과하지 않도록하는 것이나, 열 제한에 맞는 코드도 작성자의 재량에 따라 줄 바꿈 할 수 있다.
+
+> 💡 Tip : 메서드 또는 지역 변수를 추출하면 줄 바꿈없이 문제를 해결할 수도 있다.
+
+
+💡 TIP!
+
 
 ## References
 - [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)

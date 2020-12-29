@@ -175,16 +175,16 @@ Java code의 열 제한은 100 문자이다. "문자"란 유니코드를 의미�
   * Shell에 복사 및 붙여넣기 되는 주석의 명령 줄
 
 ### 3.5. Line-wrapping
-> 🚩 Line-wrapping: 문법적으로 한 줄로 써야 하는 코드를 여러 줄로 나누어 표기하는 것을 Line-wrapping이라고 한다
+> 📝 Note: Line-wrapping이란 문법적으로 한 줄로 써야 하는 코드를 여러 줄로 나누어 표기하는 것을 말한다.
 
-모든 상황에 대응하는 공식은 없다. 동일한 코드를 Line-wrapping하는 몇 가지 유효한 방법이 있는 경우가 많다.
+Line-wrapping에 대해, 모든 상황에 대응하는 공식은 없다. 동일한 코드를 Line-wrapping하는 몇 가지 유효한 방법이 있는 경우가 많다.
 
 > 📝 Note: Line-wrapping의 일반적인 이유는 열 제한을 초과하지 않도록하는 것이나, 열 제한에 맞는 코드도 작성자의 재량에 따라 줄을 나눌 수도 있다.
 
 > 💡 Tip: 메서드 또는 지역 변수를 추출(Refactoring)하면 Line-wrapping 없이 문제를 해결할 수도 있다.
 
 #### 3.5.1. Line-wrapping 위치
-Line-wrapping의 원칙은 높은 문법 레벨에서 바꾸는 것이다. 
+Line-wrapping의 원칙은 높은 문법 레벨에서 줄을 바꾸는 것이다. 
 
 1. Non-assignment 연산자에서 Line-wrapping이 필요할 경우, 연산자 이전에 위치한다.
   * 이것은 "operator-like" 기호에도 적용된다.
@@ -196,7 +196,8 @@ Line-wrapping의 원칙은 높은 문법 레벨에서 바꾸는 것이다.
   * 이것은 개선된 for문(foreach, `e.g.` ```for(int val: array)```)의 "assignment-operator-like" 콜론에도 적용된다.
 3. 함수나 생성자의 이름에 여는 괄호가 있을 때, 괄호 다음에 위치한다.
 4. 콤마 앞에 오는 토큰에 연결되어 있을 때, 콤마 다음에 위치한다.
-5. 줄은 람다식의 인접한 화살표에서는 줄을 바꾸지 않는다. 하지만 람다의 몸체가 한 줄로 되어 있다면 바꿔도 된다. 예를들면:
+5. 줄은 람다식의 인접한 화살표에서는 줄을 바꾸지 않는다. 하지만 람다의 몸체가 한 줄로 되어 있다면 바꿔도 된다. 
+> Examples:
 ```java
 MyLambda<String, Long, Object> lambda =              
     (String label, Long value, Object obj) -> { // 람다식의 인접한 화살표
@@ -210,6 +211,8 @@ Predicate<String> predicate = str ->
 > 🚩 assignment operator(=, +=, -=, *=, %=, /=, >>=, <<= 등), non-assignment operator(+, -, &&, >>, != 등 대입 연산자를 제외한 모두)
 
 > 🚩 Line-wrapping을 적용해야할 대상이 아래 기술된 것 중 여러개를 만족할 경우 우선순위가 높은 것을 적용한다. 예를 들어, 아래 대상 코드의 경우 2번, 3번, 4번 원칙 모두 적용가능하나 2번 원칙을 적용하는 것이 좋다. 다만, 상위 원칙으로 할 경우 3줄 이상이 된다면 2줄로 처리 가능한 하위 원칙을 적용해도 좋다.
+
+> Examples:
 ```java
 // Line-wrapping 대상 코드
 final Collection<FrameworkMethod> firstHalf = runner.subset(sortableMethods, firstHalfAnnotation);

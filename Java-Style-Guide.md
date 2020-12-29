@@ -51,13 +51,13 @@
 라이센스 또는 저작권 정보가 있을 경우 가장 상단에 표시한다.
 
 ### 2.2. Package statement
-한 줄(`줄 바꿈` 불가)로 써야 한다. 열 길이 제한(한 줄에 100문자)을 적용하지 않는다.
+한 줄(No [line-wrapping](#35-line-wrapping))로 써야 한다. 열 길이 제한(한 줄에 100문자)을 적용하지 않는다.
 
 ### 2.3. Import statements
 * 와일드카드(*) import는 사용하지 않는다. 
   > 📌 Compile시 속도가 느려지고, 이름이 동일한 다수의 클래스 존재 시, 의도하지 않은 Class 충돌이 발생할 수 있다. Eclipse 자동 import를 사용하면서 이런 코드를 볼일이 없다.
 
-* 한 줄(`줄 바꿈` 불가)로 써야 한다. 열 길이 제한(한 줄에 100문자)을 적용하지 않는다.
+* 한 줄(No [line-wrapping](#35-line-wrapping))로 써야 한다. 열 길이 제한(한 줄에 100문자)을 적용하지 않는다.
 * Import 순서 및 공백
   - Import 순서는 다음과 같다.
     + 모든 static imports 하나의 block
@@ -115,16 +115,18 @@ return () -> {
 ```
 
 * Non-empty block은 K&R style을 따른다
-  - 여는 중괄호 전에는 줄 바꿈이 없다.
+  - 여는 중괄호 전에는 줄바꿈(Line break)이 없다.
   - 여는 중괄호 뒤에는 줄을 바꾼다.
   - 닫는 중괄호 전에는 줄을 바꾼다.
   - 줄에 닫는 중괄호만 있는 경우는 메소드, 생성자, 클래스가 종료될 때이다. 
-    + 예를 들어, 닫는 중괄호 뒤에 else 또는 쉼표가 오면 줄 바꿈이 없습니다.
+    + 예를 들어, 닫는 중괄호 뒤에 else 또는 쉼표가 오면 줄바꿈이 없습니다.
     + Enum classes의 경우 몇 가지 예외가 있다.
+
+  > 📌 한글에서는 구분 없이 `줄바꿈`이라 표기하나 Line-braking과 Line-wrapping은 다른 의미로 쓰인다. Line-braking은 문법적으로 다른 줄이고, Line-wrapping은 문법적으로 한 줄이나 가독성을 위해 여러줄로 나눈 것을 말한다.
 
 > Examples:
 ```java
-return new MyClass() { // 여는 중괄호 전에는 줄 바꿈이 없다.
+return new MyClass() { // 여는 중괄호 전에는 줄바꿈이 없다.
   @Override public void method() { // 여는 중괄호 뒤에는 줄을 바꾼다.
     if (condition()) {
       try {
@@ -161,7 +163,7 @@ return new MyClass() { // 여는 중괄호 전에는 줄 바꿈이 없다.
   > 📌 들여쓰기를 +2로할지 +4로 할지는 의견이 분분하다. 넓은 화면을 사용한다면 +4로 하는게 가독성이 좋아 보인다.
 
 ### 3.3. 한 줄에 하나의 구문
-각 구문에는 줄바꿈이 있다.
+각 구문에는 줄바꿈(Line break)이 있다.
 
 ### 3.4. 열 제한: 100
 Java code의 열 제한은 100 문자이다. "문자"란 유니코드를 의미한다. 아래 언급된 제외하고는 이 제한을 초과하는 경우 Line-wrapping(Section [3.5 Line-wrapping](#35-line-wrapping) 참조)을 해야 한다.
@@ -174,8 +176,6 @@ Java code의 열 제한은 100 문자이다. "문자"란 유니코드를 의미�
 
 ### 3.5. Line-wrapping
 > 🚩 Line-wrapping: 문법적으로 한 줄로 써야 하는 코드를 여러 줄로 나누어 표기하는 것을 Line-wrapping이라고 한다
-
-  > 📌 한글에서는 구분 없이 `줄바꿈`이라 표기하나 Line-braking과 Line-wrapping은 다른 의미로 쓰인다. Line-braking은 문법적으로 다른 줄이고, Line-wrapping은 문법적으로 한 줄이나 가독성을 위해 여러줄로 나눈 것을 말한다.
 
 모든 상황에 대응하는 공식은 없다. 동일한 코드를 Line-wrapping하는 몇 가지 유효한 방법이 있는 경우가 많다.
 

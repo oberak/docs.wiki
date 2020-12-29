@@ -184,7 +184,7 @@ Java code의 열 제한은 100 문자이다. "문자"란 유니코드를 의미�
 > 💡 Tip: 메서드 또는 지역 변수를 추출(Refactoring)하면 Line-wrapping 없이 문제를 해결할 수도 있다.
 
 #### 3.5.1. Line-wrapping 위치
-Line-wrapping의 기본 지침은 
+Line-wrapping의 원칙은 높은 문법 레벨에서 바꾸는 것이다. 또한
 
 ```java
 MyLambda<String, Long, Object> lambda =               // 할당 연산자

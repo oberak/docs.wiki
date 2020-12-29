@@ -175,7 +175,7 @@ Java code의 열 제한은 100 문자이다. "문자"란 유니코드를 의미�
 ### 3.5. Line-wrapping
 > 🚩 Line-wrapping: 문법적으로 한 줄로 써야 하는 코드를 여러 줄로 나누어 표기하는 것을 Line-wrapping이라고 한다
 
-  > 📌 줄바꿈(Line-braking)과는 다른 의미로 쓰인다. 줄바꿈은 문법적으로 다른 줄이고, Line-wrapping은 문법적으로 한 줄이나 가독성을 위해 여러줄로 나눈 것을 말한다.
+  > 📌 한글에서는 구분 없이 `줄바꿈`이라 표기하나 Line-braking과 Line-wrapping은 다른 의미로 쓰인다. Line-braking은 문법적으로 다른 줄이고, Line-wrapping은 문법적으로 한 줄이나 가독성을 위해 여러줄로 나눈 것을 말한다.
 
 모든 상황에 대응하는 공식은 없다. 동일한 코드를 Line-wrapping하는 몇 가지 유효한 방법이 있는 경우가 많다.
 
@@ -183,7 +183,17 @@ Java code의 열 제한은 100 문자이다. "문자"란 유니코드를 의미�
 
 > 💡 Tip: 메서드 또는 지역 변수를 추출(Refactoring)하면 Line-wrapping 없이 문제를 해결할 수도 있다.
 
+#### 3.5.1. Line-wrapping 위치
+Line-wrapping의 기본 지침은 
 
+```java
+MyLambda<String, Long, Object> lambda =               // 할당 연산자
+    (String label, Long value, Object obj) -> {
+        ...
+    };
 
+Predicate<String> predicate = str ->
+    longExpressionInvolving(str);
+```
 ## References
 - [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)

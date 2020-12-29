@@ -197,3 +197,4 @@ Predicate<String> predicate = str ->
 ```
 ## References
 - [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)
+- [Code Conventions for the Java by Sun](https://www.oracle.com/java/technologies/javase/codeconventions-introduction.html)

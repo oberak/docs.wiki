@@ -51,13 +51,13 @@
 라이센스 또는 저작권 정보가 있을 경우 가장 상단에 표시한다.
 
 ### 2.2. Package statement
-한 줄(No [line-wrapping](#35-line-wrapping))로 써야 한다. 열 길이 제한(한 줄에 100문자)을 적용하지 않는다.
+한 줄([줄변경](#35-line-wrapping) 없음)로 써야 한다. 열 길이 제한(한 줄에 100문자)을 적용하지 않는다.
 
 ### 2.3. Import statements
 * 와일드카드(*) import는 사용하지 않는다. 
   > 📌 Compile시 속도가 느려지고, 이름이 동일한 다수의 클래스 존재 시, 의도하지 않은 Class 충돌이 발생할 수 있다. Eclipse 자동 import를 사용하면서 이런 코드를 볼일이 없다.
 
-* 한 줄(No [line-wrapping](#35-line-wrapping))로 써야 한다. 열 길이 제한(한 줄에 100문자)을 적용하지 않는다.
+* 한 줄([줄변경](#35-line-wrapping) 없음)로 써야 한다. 열 길이 제한(한 줄에 100문자)을 적용하지 않는다.
 * Import 순서 및 공백
   - Import 순서는 다음과 같다.
     + 모든 static imports 하나의 block
@@ -122,7 +122,7 @@ return () -> {
     + 예를 들어, 닫는 중괄호 뒤에 else 또는 쉼표가 오면 줄바꿈이 없습니다.
     + Enum classes의 경우 몇 가지 예외가 있다.
 
-  > 📌 한글에서는 구분 없이 `줄바꿈`이라 표기하나 Line-braking과 Line-wrapping은 다른 의미로 쓰인다. Line-braking은 문법적으로 다른 줄이고, Line-wrapping은 문법적으로 한 줄이나 가독성을 위해 여러줄로 나눈 것을 말한다.
+  > 📌 한글에서는 구분 없이 `줄바꿈`이라 표기하나 Line-braking과 Line-wrapping은 다른 의미로 쓰인다. Line-braking은 문법적으로 다른 줄이고, Line-wrapping은 문법적으로 한 줄이나 가독성을 위해 여러줄로 나눈 것을 말한다. 본 문서에서는 줄바꿈(Line-braking)과 줄변경(Line-wrapping)으로 구분하여 표기한다.
 
 > Examples:
 ```java
@@ -166,7 +166,7 @@ return new MyClass() { // 여는 중괄호 전에는 줄바꿈이 없다.
 각 구문에는 줄바꿈(Line break)이 있다.
 
 ### 3.4. 열 제한: 100
-Java code의 열 제한은 100 문자이다. "문자"란 유니코드를 의미한다. 아래 언급된 제외하고는 이 제한을 초과하는 경우 Line-wrapping(Section [3.5 Line-wrapping](#35-line-wrapping) 참조)을 해야 한다.
+Java code의 열 제한은 100 문자이다. "문자"란 유니코드를 의미한다. 아래 언급된 제외하고는 이 제한을 초과하는 경우 줄변경(Section [3.5 Line-wrapping](#35-line-wrapping) 참조)을 해야 한다.
 > 💡 Tip: 각 유니 코드는 표시 너비가 더 크거나 작아도 하나의 문자로 계산된다. 예를 들어, fullwidth characters(한글, 한자 등)를 사용 하는 경우, 이 규칙보다 먼저 줄을 나누도록(line-wrapping)할 수 있다.
 
 #### Exceptions:
@@ -175,24 +175,24 @@ Java code의 열 제한은 100 문자이다. "문자"란 유니코드를 의미�
   * Shell에 복사 및 붙여넣기 되는 주석의 명령 줄
 
 ### 3.5. Line-wrapping
-> 📝 Note: Line-wrapping이란 문법적으로 한 줄로 써야 하는 코드를 여러 줄로 나누어 표기하는 것을 말한다.
+> 📝 Note: Line-wrapping(줄변경)이란 문법적으로 한 줄로 써야 하는 코드를 여러 줄로 나누어 표기하는 것을 말한다.
 
-Line-wrapping에 대해, 모든 상황에 대응하는 공식은 없다. 동일한 코드를 Line-wrapping하는 몇 가지 유효한 방법이 있는 경우가 많다.
+줄변경에 대해, 모든 상황에 대응하는 공식은 없다. 동일한 코드를 줄변경하는 몇 가지 유효한 방법이 있는 경우가 많다.
 
-> 📝 Note: Line-wrapping의 일반적인 이유는 열 제한을 초과하지 않도록하는 것이나, 열 제한에 맞는 코드도 작성자의 재량에 따라 줄을 나눌 수도 있다.
+> 📝 Note: 줄변경의 일반적인 이유는 열 제한을 초과하지 않도록하는 것이나, 열 제한에 맞는 코드도 작성자의 재량에 따라 줄을 나눌 수도 있다.
 
-> 💡 Tip: 메서드 또는 지역 변수를 추출(Refactoring)하면 Line-wrapping 없이 문제를 해결할 수도 있다.
+> 💡 Tip: 메서드 또는 지역 변수를 추출(Refactoring)하면 줄변경 없이 문제를 해결할 수도 있다.
 
 #### 3.5.1. Line-wrapping 위치
-Line-wrapping의 원칙은 높은 문법 레벨에서 줄을 바꾸는 것이다. 
+줄변경(Line-wrapping)의 원칙은 높은 문법 레벨에서 줄을 바꾸는 것이다. 
 
-1. Non-assignment 연산자에서 Line-wrapping이 필요할 경우, 연산자 이전에 위치한다.
+1. Non-assignment 연산자에서 줄변경이 필요할 경우, 연산자 이전에 위치한다.
   * 이것은 "operator-like" 기호에도 적용된다.
     - the dot separator (`.`)
     - the two colons of a method reference (`::`)
     - an ampersand(&) in a type bound (<T extends Foo `&` Bar>)
     - a pipe(|) in a catch block (catch (FooException `|` BarException e)).
-2. Assignment(대입) 연산자에서 Line-wrapping이 필요한 경우 연산자 다음에 위치한다. 다만, 다른 방법도 허용한다.
+2. Assignment(대입) 연산자에서 줄변경이 필요한 경우 연산자 다음에 위치한다. 다만, 다른 방법도 허용한다.
   * 이것은 개선된 for문(foreach, `e.g.` ```for(int val: array)```)의 "assignment-operator-like" 콜론에도 적용된다.
 3. 함수나 생성자의 이름에 여는 괄호가 있을 때, 괄호 다음에 위치한다.
 4. 콤마 앞에 오는 토큰에 연결되어 있을 때, 콤마 다음에 위치한다.
@@ -210,7 +210,7 @@ Predicate<String> predicate = str ->
 
 > 🚩 assignment operator(=, +=, -=, *=, %=, /=, >>=, <<= 등), non-assignment operator(+, -, &&, >>, != 등 대입 연산자를 제외한 모두)
 
-> 🚩 Line-wrapping을 적용해야할 대상이 아래 기술된 것 중 여러개를 만족할 경우 우선순위가 높은 것을 적용한다. 예를 들어, 아래 대상 코드의 경우 2번, 3번, 4번 원칙 모두 적용가능하나 2번 원칙을 적용하는 것이 좋다. 다만, 상위 원칙으로 할 경우 3줄 이상이 된다면 2줄로 처리 가능한 하위 원칙을 적용해도 좋다.
+> 🚩 줄변경을 적용해야할 대상이 아래 기술된 것 중 여러개를 만족할 경우 우선순위가 높은 것을 적용한다. 예를 들어, 아래 대상 코드의 경우 2번, 3번, 4번 원칙 모두 적용가능하나 2번 원칙을 적용하는 것이 좋다. 다만, 상위 원칙으로 할 경우 3줄 이상이 된다면 2줄로 처리 가능한 하위 원칙을 적용해도 좋다.
 
 > Examples:
 ```java

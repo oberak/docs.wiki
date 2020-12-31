@@ -1,21 +1,24 @@
 [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)를 번역했고, 개인 의견(📌)과 기타 사항을 추가하였다.
 
 ## 0. Table of Contents
-1. [소스 파일 기본 사항](#1-소스-파일-기본-사항)
-2. [소스 파일 구조](#2-소스-파일-구조)
-3. [Formatting](#3-Formatting)
+1. [개요](#1-개요)
+2. [소스 파일 기본 사항](#2-소스-파일-기본-사항)
+3. [소스 파일 구조](#3-소스-파일-구조)
+4. [Formatting](#4-Formatting)
 
-## 1. 소스 파일 기본 사항
+## 1. 개요
 
-### 1.1. File name
+## 2. 소스 파일 기본 사항
+
+### 2.1. File name
 * 소스파일이름은 최상위 클래스 명을 사용한다. 확장자는 .java
 * Pascal Case(각 단어의 첫문자는 모두 대문자)를 사용한다.
   - `e.g.` HelloWorld.java
 
-### 1.2. File encoding: UTF-8
+### 2.2. File encoding: UTF-8
 파일 인코딩은 UTF-8을 사용한다.
 
-### 1.3. Special characters
+### 2.3. Special characters
 * 공백 문자(Whitespace characters)
   - 공백 문자는 `Space character(ASCII 0x20)`만 사용한다.
   - 들여쓰기를 위해 `Tab`을 사용하지 않는다.
@@ -39,7 +42,7 @@
 
 > 💡 Tip: 일부 프로그램이 비 ASCII 문자를 제대로 처리하지 못할 수 있다는 두려움 때문에 코드의 가독성을 낮추지 마라. 이런 일이 발생하면 해당 프로그램이 손상되었고, 수정되어야 한다.
 
-## 2. 소스 파일 구조
+## 3. 소스 파일 구조
 
 #### 소스 파일은 아래의 순서로 구성한다.
 * 라이센스 또는 저작권 정보(있을 경우)
@@ -47,13 +50,13 @@
 * Import 문
 * 하나의 최상위 클래스
 
-### 2.1. License or copyright information
+### 3.1. License or copyright information
 라이센스 또는 저작권 정보가 있을 경우 가장 상단에 표시한다.
 
-### 2.2. Package statement
-한 줄([줄변경](#35-line-wrapping) 없음)로 써야 한다. 열 길이 제한(한 줄에 100문자)을 적용하지 않는다.
+### 3.2. Package statement
+한 줄([줄변경](#45-line-wrapping) 없음)로 써야 한다. 열 길이 제한(한 줄에 100문자)을 적용하지 않는다.
 
-### 2.3. Import statements
+### 3.3. Import statements
 * 와일드카드(*) import는 사용하지 않는다. 
   > 📌 Compile시 속도가 느려지고, 이름이 동일한 다수의 클래스 존재 시, 의도하지 않은 Class 충돌이 발생할 수 있다. Eclipse 자동 import를 사용하면서 이런 코드를 볼일이 없다.
 
@@ -65,7 +68,7 @@
   - block 사이에는 빈 줄을 추가한다.
   - 동일한 block내에서는 ASCII 순서로 정렬한다.
 
-### 2.4 Class declaration
+### 3.4 Class declaration
 * 정확히 하나의 최상위 클래스만 선언한다.
 * 클래스 맴버의 순서에 정해진 답은 없다. 다만 이들의 순서는 논리적이어야 한다. 가령, 새로운 매소드를 추가했다고 해서 클래스의 가장 마지막에 구현되는 것은 논리적이지 않다.
 * Method Overloads는 분리하지 마라.
@@ -96,9 +99,9 @@ public class HelloWorld { // one top-level class(same as source file name)
 }
 ```
 
-## 3. Formatting
+## 4. Formatting
 
-### 3.1. 중괄호(Braces)
+### 4.1. 중괄호(Braces)
 * 본문이 비어 있거나, 단 한 줄인 경우에도 `if`, `else`, `for`, `do`, `while`과 함께 중괄호를 사용한다.
 	> 📌 생략해도 실행은 되나, 가독성이 떨어지고, 추후 수정 시 오류가 발생할 소지가 있다.
 
@@ -158,16 +161,16 @@ return new MyClass() { // 여는 중괄호 전에는 줄바꿈이 없다.
   } else {} // This is not acceptable. 📌 불필요한 코드
 ```
 
-### 3.2. 들여쓰기: +2 spaces
+### 4.2. 들여쓰기: +2 spaces
 새로운 Block(또는 유사한 구조)가 시작될 때 마다 들여쓰기 2칸을 합니다. Block이 끝나면 이전 들여쓰기 수준으로 돌아갑니다. 전체 코드와 주석에 모두 적용한다.
 
   > 📌 들여쓰기를 +2로할지 +4로 할지는 의견이 분분하다. 넓은 화면을 사용한다면 +4로 하는게 가독성이 좋아 보인다.
 
-### 3.3. 한 줄에 하나의 구문
+### 4.3. 한 줄에 하나의 구문
 각 구문에는 줄바꿈(Line break)이 있다.
 
-### 3.4. 열 제한: 100
-Java code의 열 제한은 100 문자이다. "문자"란 유니코드를 의미한다. 아래 언급된 제외하고는 이 제한을 초과하는 경우 줄변경(Section [3.5 Line-wrapping](#35-line-wrapping) 참조)을 해야 한다.
+### 4.4. 열 제한: 100
+Java code의 열 제한은 100 문자이다. "문자"란 유니코드를 의미한다. 아래 언급된 제외하고는 이 제한을 초과하는 경우 줄변경(Section [4.5 Line-wrapping](#45-line-wrapping) 참조)을 해야 한다.
 > 💡 Tip: 각 유니 코드는 표시 너비가 더 크거나 작아도 하나의 문자로 계산된다. 예를 들어, fullwidth characters(한글, 한자 등)를 사용 하는 경우, 이 규칙보다 먼저 줄을 나누도록(line-wrapping)할 수 있다.
 
 #### Exceptions:
@@ -175,7 +178,7 @@ Java code의 열 제한은 100 문자이다. "문자"란 유니코드를 의미�
   * package 및 import 문 (Section [2.2 Package statements](#22-package-statement), [2.3 Import statements](#23-import-statements) 참조)
   * Shell에 복사 및 붙여넣기 되는 주석의 명령 줄
 
-### 3.5. Line-wrapping
+### 4.5. Line-wrapping
 > 📝 Note: Line-wrapping(줄변경)이란 문법적으로 한 줄로 써야 하는 코드를 여러 줄로 나누어 표기하는 것을 말한다.
 
 줄변경에 대해, 모든 상황에 대응하는 공식은 없다. 동일한 코드를 줄변경하는 몇 가지 유효한 방법이 있는 경우가 많다.
@@ -184,7 +187,7 @@ Java code의 열 제한은 100 문자이다. "문자"란 유니코드를 의미�
 
 > 💡 Tip: 메서드 또는 지역 변수를 분리(Refactoring)하면 줄변경 없이 문제를 해결할 수도 있다.
 
-#### 3.5.1. Line-wrapping 위치
+#### 4.5.1. Line-wrapping 위치
 줄변경(Line-wrapping)의 원칙은 높은 문법 레벨에서 줄을 바꾸는 것이다. 
 
 1. Non-assignment 연산자에서 줄변경이 필요할 경우, 연산자 이전에 위치한다.
@@ -233,27 +236,25 @@ final Collection<FrameworkMethod> firstHalf = runner.subset(sortableMethods,
 
 > 📝 Note: 줄변경의 목적은 명확한 코드를 만드는 것에 있지, 줄 수를 줄이는 데 있지 않다.
 
-#### 3.5.2.  연속된 줄에는 최소 +4 공백
+#### 4.5.2.  연속된 줄에는 최소 +4 공백
 줄변경(Line-wrapping)되는 줄은 원래 줄에서 적어도 +4만큼 들여쓰기를 한다.
 
 연속된 줄이 여럿인 경우 들여 쓰기를 +4 이상으로 변경할 수 있다.
 일반적으로 두 개의 연속 줄은 문법상 병렬 요소로 시작하는 경우에만 동일한 들여 쓰기 수준을 사용한다.
 
-Section 4.6.3 on Horizontal alignment addresses the discouraged practice of using a variable number of spaces to align certain tokens with previous lines.
-
-[가로맞춤](#363-가로맞춤)에 관한 Section 3.6.3에서, 특정 토큰을 이전 행과 정렬하기 위해 공백을 사용하는 권장되지 않는 관행을 다룬다.
+[가로맞춤](#463-가로맞춤)에 관한 Section 4.6.3에서, 특정 토큰을 이전 행과 정렬하기 위해 공백을 사용하는 권장되지 않는 관행을 다룬다.
 
 > 🚩 기본적인 [들여쓰기](#32-들여쓰기-2-spaces)를 +4로 한 경우 가독성을 위해 줄변경 들여쓰기를 적어도 +8로 하는것이 좋다.
 
-### 3.6 공백
-#### 3.6.1 수직 공백(빈 줄)
+### 4.6 공백
+#### 4.6.1 수직 공백(빈 줄)
 하나의 빈 줄은 항상 이럴 때 나타난다:
 
 1. 연속적인 멤버나 클래스의 초기화 사이: 필드, 생성자, 메소드, 중첩 클래스, 정적 초기화 그리고 인스턴스 초기화
 	* 예외: 두 개의 연속된 필드 사이의 빈 줄은 선택적이다(둘 사이에 아무 코드도 없는 경우). 그러한 빈 줄은 필드의 논리적 그룹을 형성하는 용도로 사용된다.
 	* 예외: enum 상수의 빈 줄은 3.8.1 절에서 다룬다.
 
-2. 이 문서의 다른 Section에서 필요한 경우(Section 2. [소스 파일 구조](#2-소스-파일-구조)나 Section 2.3. [Import statements](#23-import-statements) 같은)
+2. 이 문서의 다른 Section에서 필요한 경우(Section 3. [소스 파일 구조](#3-소스-파일-구조)나 Section 3.3. [Import statements](#33-import-statements) 같은)
 
 하나의 빈 줄은 가독석을 높이기 위해 어디에서나 사용할 수 있다. 예를들어, 코드를 논리적 영역들로 나눌때 영역 사이에 사용한다. 
 첫 번째 멤버 나 초기화 앞의 빈 줄, 클래스의 마지막 멤버 나 초기화 뒤에 오는 빈 줄은 권장하지 않는다.

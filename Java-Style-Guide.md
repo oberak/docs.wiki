@@ -276,8 +276,30 @@ final Collection<FrameworkMethod> firstHalf = runner.subset(sortableMethods,
 
 연속된 `다수의` 빈 줄은 허용되나, 필수(또는 권장) 사항은 아니다
 
-#### 4.6.2 수평 공뱅(띄어쓰기)
+#### 4.6.2 수평 공백(띄어쓰기)
+Language 또는 기타 스타일 규칙에서 요구하는 경우 외에, literal, comments및 Javadoc을 제외하고, 단일 ASCII 공간(띄어쓰기)은 다음 위치에만(`only`) 나타난다.
 
+1. `if`, `for`, `catch` 같은 예약어를, 같은 행의 뒤에 오는 여는 괄호(`(`)에서 분리
+2. `else`, `catch` 같은 예약어를, 같은 행에서 앞에 오는 닫는 중괄호(`}`)에서 분리
+3. 여는 중괄호(`{`) 앞에, 다음 두 가지 예외를 뺀 모든 경우 사용
+* ```@SomeAnnotation({a, b})``` (공백 미사용)
+* ```String[][] x = {{"foo"}};``` ( 아래 8번 항목, `{{` 사이 공백 미사용)
+On both sides of any binary or ternary operator. This also applies to the following "operator-like" symbols:
+4. 임의의 이항 또는 삼항 연산자의 앞뒤에 사용. 이것은 "operator-like" 기호에도 적용된다.
+* 인접한 타입 바운딩의 ampersand(`&`) 연산자에서: ```<T extends Foo & Bar>```
+* catch 구분에서 다수의 Exception을 처리하는 파이프(`|`) 연산자에서: ```catch (FooException | BarException e)```
+* 개선된 for(foreach) 문의 콜론(`:`) 연산자 에서
+* 람다표현식의 화살표에서: ```(String str) -> str.length()```
+하지만, 다음 두가지는 제외된다.
+* 두 개의 `::` 콜론에서, ```Object::toString```
+* dot(`.`) 연산자에서. ```object.toString()```
+5. , : ; 혹은 캐스팅 할때 닫는 괄호 뒤에서 사용
+// 더블 슬래시에서 양쪽에 사용. 여러 수의 공백이 허용되지만 필수사항은 아니다.
+변수의 선언문 사이에서 List list
+배열 선언문 사이에서 공백 선택
+new int[] {5, 6}andnew int[] { 5, 6 } 둘 다 가능
+타입 애너테이션이나 대괄호에서 사용
+이 규칙은 라인의 시작이나 끝에서 추가 공간을 요구하거나 금지하는 것은 아니다. 그것은 내부 공간만을 다룬다.
 ## References
 - [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)
 - [Code Conventions for the Java by Sun](https://www.oracle.com/java/technologies/javase/codeconventions-introduction.html)

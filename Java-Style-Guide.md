@@ -187,13 +187,13 @@ Java code의 열 제한은 100 문자이다. "문자"란 유니코드를 의미�
 줄변경(Line-wrapping)의 원칙은 높은 문법 레벨에서 줄을 바꾸는 것이다. 
 
 1. Non-assignment 연산자에서 줄변경이 필요할 경우, 연산자 이전에 위치한다.
-  * 이것은 "operator-like" 기호에도 적용된다.
-    - the dot separator (`.`)
-    - the two colons of a method reference (`::`)
-    - an ampersand(&) in a type bound (<T extends Foo `&` Bar>)
-    - a pipe(|) in a catch block (catch (FooException `|` BarException e)).
+	* 이것은 "operator-like" 기호에도 적용된다.
+	  - the dot separator (`.`)
+	  - the two colons of a method reference (`::`)
+	  - an ampersand(&) in a type bound (<T extends Foo `&` Bar>)
+	  - a pipe(|) in a catch block (catch (FooException `|` BarException e)).
 2. Assignment(대입) 연산자에서 줄변경이 필요한 경우 연산자 다음에 위치한다. 다만, 다른 방법도 허용한다.
-  * 이것은 개선된 for문(foreach, `e.g.` ```for(int val: array)```)의 "assignment-operator-like" 콜론에도 적용된다.
+	* 이것은 개선된 for문(foreach, `e.g.` ```for(int val: array)```)의 "assignment-operator-like" 콜론에도 적용된다.
 3. 함수나 생성자의 이름에 여는 괄호가 있을 때, 괄호 다음에 위치한다.
 4. 콤마 앞에 오는 토큰에 연결되어 있을 때, 콤마 다음에 위치한다.
 5. 줄은 람다식의 인접한 화살표에서는 줄을 바꾸지 않는다. 하지만 람다의 몸체가 한 줄로 되어 있다면 바꿔도 된다. 

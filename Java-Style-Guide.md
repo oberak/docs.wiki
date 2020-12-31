@@ -273,7 +273,7 @@ final Collection<FrameworkMethod> firstHalf = runner.subset(sortableMethods,
 
 2. 이 문서의 다른 Section에서 요구되는 경우(Section 3. [소스 파일 구조](#3-소스-파일-구조)나 Section 3.3. [Import statements](#33-import-statements) 같은)
 
-하나의 빈 줄은 가독석을 높이기 위해 어디에서나 사용할 수 있다. 예를들어, 코드를 논리적 영역들로 나눌때 영역 사이에 사용한다. 
+하나의 빈 줄은 가독성을 높이기 위해 어디에서나 사용할 수 있다. 예를들어, 코드를 논리적 영역들로 나눌때 영역 사이에 사용한다. 
 첫 번째 멤버 나 초기화 앞의 빈 줄, 클래스의 마지막 멤버 나 초기화 뒤에 오는 빈 줄은 권장하지 않는다.
 
 다수의 빈 줄은 허용은 되나, 필수(또는 권장)는 아니다

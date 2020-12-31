@@ -244,7 +244,7 @@ final Collection<FrameworkMethod> firstHalf = runner.subset(sortableMethods,
 
 [가로맞춤](#463-가로맞춤)에 관한 Section 4.6.3에서, 특정 토큰을 이전 행과 정렬하기 위해 공백을 사용하는 권장되지 않는 관행을 다룬다.
 
-> 🚩 기본적인 [들여쓰기](#32-들여쓰기-2-spaces)를 +4로 한 경우 가독성을 위해 줄변경 들여쓰기를 적어도 +8로 하는것이 좋다.
+> 🚩 기본적인 [들여쓰기](#42-들여쓰기-2-spaces)를 +4로 한 경우 가독성을 위해 줄변경 들여쓰기를 적어도 +8로 하는것이 좋다.
 
 ### 4.6 공백
 #### 4.6.1 수직 공백(빈 줄)
@@ -254,7 +254,7 @@ final Collection<FrameworkMethod> firstHalf = runner.subset(sortableMethods,
 	* 예외: 두 개의 연속된 필드 사이의 빈 줄은 선택적이다(둘 사이에 아무 코드도 없는 경우). 그러한 빈 줄은 필드의 논리적 그룹을 형성하는 용도로 사용된다.
 	* 예외: enum 상수의 빈 줄은 3.8.1 절에서 다룬다.
 
-2. 이 문서의 다른 Section에서 필요한 경우(Section 3. [소스 파일 구조](#3-소스-파일-구조)나 Section 3.3. [Import statements](#33-import-statements) 같은)
+2. 이 문서의 다른 Section에서 요구되는 경우(Section 3. [소스 파일 구조](#3-소스-파일-구조)나 Section 3.3. [Import statements](#33-import-statements) 같은)
 
 하나의 빈 줄은 가독석을 높이기 위해 어디에서나 사용할 수 있다. 예를들어, 코드를 논리적 영역들로 나눌때 영역 사이에 사용한다. 
 첫 번째 멤버 나 초기화 앞의 빈 줄, 클래스의 마지막 멤버 나 초기화 뒤에 오는 빈 줄은 권장하지 않는다.

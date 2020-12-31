@@ -182,7 +182,7 @@ Java code의 열 제한은 100 문자이다. "문자"란 유니코드를 의미�
 
 > 📝 Note: 줄변경의 일반적인 이유는 열 제한을 초과하지 않도록하는 것이나, 열 제한에 맞는 코드도 작성자의 재량에 따라 줄을 나눌 수도 있다.
 
-> 💡 Tip: 메서드 또는 지역 변수를 추출(Refactoring)하면 줄변경 없이 문제를 해결할 수도 있다.
+> 💡 Tip: 메서드 또는 지역 변수를 분리(Refactoring)하면 줄변경 없이 문제를 해결할 수도 있다.
 
 #### 3.5.1. Line-wrapping 위치
 줄변경(Line-wrapping)의 원칙은 높은 문법 레벨에서 줄을 바꾸는 것이다. 
@@ -209,9 +209,9 @@ Predicate<String> predicate = str ->
     longExpressionInvolving(str); // 람다식 몸체가 한 줄일 경우
 ```
 
-  > 🚩 assignment operator(=, +=, -=, *=, %=, /=, >>=, <<= 등), non-assignment operator(+, -, &&, >>, != 등 대입 연산자를 제외한 모두)
+> 🚩 assignment operator(=, +=, -=, *=, %=, /=, >>=, <<= 등), non-assignment operator(+, -, &&, >>, != 등 대입 연산자를 제외한 모두)
 
-  > 🚩 줄변경을 적용해야할 대상이 아래 기술된 것 중 여러개를 만족할 경우 우선순위가 높은 것을 적용한다. 예를 들어, 아래 대상 코드의 경우 2번, 3번, 4번 원칙 모두 적용가능하나 2번 원칙을 적용하는 것이 좋다. 다만, 상위 원칙으로 할 경우 3줄 이상이 된다면 2줄로 처리 가능한 하위 원칙을 적용해도 좋다.
+> 🚩 줄변경을 적용해야할 대상이 아래 기술된 것 중 여러개를 만족할 경우 우선순위가 높은 것을 적용한다. 예를 들어, 아래 대상 코드의 경우 2번, 3번, 4번 원칙 모두 적용가능하나 2번 원칙을 적용하는 것이 좋다. 다만, 상위 원칙으로 할 경우 3줄 이상이 된다면 2줄로 처리 가능한 하위 원칙을 적용해도 좋다.
 
 > Examples:
 ```java
@@ -230,6 +230,35 @@ final Collection<FrameworkMethod> firstHalf = runner.subset(
 final Collection<FrameworkMethod> firstHalf = runner.subset(sortableMethods, 
     firstHalfAnnotation);
 ```
+
+> 📝 Note: 줄변경의 목적은 명확한 코드를 만드는 것에 있지, 줄 수를 줄이는 데 있지 않다.
+
+#### 3.5.2.  연속된 줄에는 최소 +4 공백
+줄변경(Line-wrapping)되는 줄은 원래 줄에서 적어도 +4만큼 들여쓰기를 한다.
+
+연속된 줄이 여럿인 경우 들여 쓰기를 +4 이상으로 변경할 수 있다.
+일반적으로 두 개의 연속 줄은 문법상 병렬 요소로 시작하는 경우에만 동일한 들여 쓰기 수준을 사용한다.
+
+Section 4.6.3 on Horizontal alignment addresses the discouraged practice of using a variable number of spaces to align certain tokens with previous lines.
+
+[가로맞춤](#363-가로맞춤)에 관한 Section 3.6.3에서, 특정 토큰을 이전 행과 정렬하기 위해 공백을 사용하는 권장되지 않는 관행을 다룬다.
+
+> 🚩 기본적인 [들여쓰기](#32-들여쓰기-2-spaces)를 +4로 한 경우 가독성을 위해 줄변경 들여쓰기를 적어도 +8로 하는것이 좋다.
+
+### 3.6 공백
+#### 3.6.1 수직 공백(빈 줄)
+하나의 빈 줄은 항상 이럴 때 나타난다:
+
+1. 연속적인 멤버나 클래스의 초기화 사이: 필드, 생성자, 메소드, 중첩 클래스, 정적 초기화 그리고 인스턴스 초기화
+	* 예외: 두 개의 연속된 필드 사이의 빈 줄은 선택적이다(둘 사이에 아무 코드도 없는 경우). 그러한 빈 줄은 필드의 논리적 그룹을 형성하는 용도로 사용된다.
+	* 예외: enum 상수의 빈 줄은 3.8.1 절에서 다룬다.
+
+2. 이 문서의 다른 Section에서 필요한 경우(Section 2. [소스 파일 구조](#2-소스-파일-구조)나 Section 2.3. [Import statements](#23-import-statements) 같은)
+
+하나의 빈 줄은 가독석을 높이기 위해 어디에서나 사용할 수 있다. 예를들어, 코드를 논리적 영역들로 나눌때 영역 사이에 사용한다. 
+첫 번째 멤버 나 초기화 앞의 빈 줄, 클래스의 마지막 멤버 나 초기화 뒤에 오는 빈 줄은 권장하지 않는다.
+
+다수의 빈 줄은 허용은 되나, 필수(또는 권장)는 아니다
 
 ## References
 - [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)

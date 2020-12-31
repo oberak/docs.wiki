@@ -290,7 +290,9 @@ On both sides of any binary or ternary operator. This also applies to the follow
 * catch 구분에서 다수의 Exception을 처리하는 파이프(`|`) 연산자에서: ```catch (FooException | BarException e)```
 * 개선된 for(foreach) 문의 콜론(`:`) 연산자 에서
 * 람다표현식의 화살표에서: ```(String str) -> str.length()```
+
 하지만, 다음 두가지는 제외된다.
+
 * 두 개의 `::` 콜론에서, ```Object::toString```
 * dot(`.`) 연산자에서. ```object.toString()```
 5. , : ; 혹은 캐스팅 할때 닫는 괄호 뒤에서 사용
